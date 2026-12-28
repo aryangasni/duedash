@@ -1,9 +1,9 @@
 import { Elysia, t } from "elysia";
-import { prisma } from "@subscription-manager/db";
+import { prisma } from "@duedash/db";
 
 const app = new Elysia()
   .get("/health", async () => {
-    // Quick check that worker can reach Postgres via @subscription-manager/db
+    // Quick check that worker can reach Postgres via @duedash/db
     const count = await prisma.inboundEmail.count();
     return { status: "ok", inboundEmails: count };
   })

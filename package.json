@@ -1,10 +1,10 @@
 {
-    "name": "subscription-manager",
+    "name": "duedash",
     "private": true,
     "workspaces": ["apps/*", "packages/*"],
     "scripts": {
-        "dev:worker": "bun --filter @subscription-manager/worker dev",
-        "dev:web": "bun --filter @subscription-manager/web dev",
+        "dev:worker": "bun --filter @duedash/worker dev",
+        "dev:web": "bun --filter @duedash/web dev",
         "typecheck": "bun --filter '*' typecheck"
     },
     "devDependencies": {

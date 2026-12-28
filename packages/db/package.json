@@ -1,5 +1,5 @@
 {
-  "name": "@subscription-manager/db",
+  "name": "@duedash/db",
   "module": "index.ts",
   "main": "index.ts",
   "types": "index.ts",
