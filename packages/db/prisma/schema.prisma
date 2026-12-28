@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String         @id @default(cuid())
+  email          String         @unique
+  forwardingSlug String         @unique
+  telegramChatId String?
+  subscriptions  Subscription[]
+  createdAt      DateTime       @default(now())
+}
+
+model InboundEmail {
+  id        String   @id @default(cuid())
+  messageId String   @unique
+  rawFrom   String
+  subject   String
+  processed Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Subscription {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  serviceName String
+  amount      Decimal   @db.Decimal(10, 2)
+  currency    String    @default("INR")
+  trialEndsAt DateTime
+  cancelUrl   String?
+  alertJobId  String?
+  status      SubStatus @default(ACTIVE)
+  createdAt   DateTime  @default(now())
+}
+
+enum SubStatus {
+  ACTIVE
+  CANCELED
+  EXPIRED
+}

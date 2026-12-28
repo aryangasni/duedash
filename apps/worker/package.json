@@ -1,0 +1,22 @@
+{
+  "name": "@subscription-manager/worker",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "bun --watch src/index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@subscription-manager/db": "workspace:*",
+    "bullmq": "^6.9.3",
+    "elysia": "^1.4.34",
+    "ioredis": "^6.2.0"
+  }
+}
